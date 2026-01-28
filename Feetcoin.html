@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feetcoin - The Solana Meme Coin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9945FF; /* Solana Purple */
+            --secondary: #00FFA3; /* Solana Green */
+            --dark: #0f0f23;
+            --light: #ffffff;
+            --gray: #1a1a2e;
+            --light-gray: #b8b8b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(15, 15, 35, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(153, 69, 255, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 12px;
+            border: 2px solid var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a1a3a 0%, var(--dark) 70%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%239945FF" opacity="0.03"/></svg>');
+            background-size: cover;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--light-gray);
+        }
+
+        .launch-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .highlight-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(153, 69, 255, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .highlight-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .highlight-card p {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 25px 20px;
+            border-radius: 16px;
+            min-width: 120px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 163, 0.2);
+        }
+
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--light-gray);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(153, 69, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--light);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light-gray);
+        }
+
+        .tokenomics-card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(153, 69, 255, 0.2);
+        }
+
+        .tokenomics-card h3 {
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .token-item {
+            margin-bottom: 30px;
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .token-label {
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .token-value {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+            transition: width 1.5s ease-out;
+        }
+
+        /* ===== VIDEOS SECTION ===== */
+        .videos-section {
+            background: rgba(15, 15, 35, 0.7);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .video-item {
+            background: var(--gray);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(153, 69, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .video-caption h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .video-caption p {
+            color: var(--light-gray);
+            font-size: 1rem;
+        }
+
+        /* ===== HOW TO BUY ===== */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 163, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 30px rgba(0, 255, 163, 0.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .step-icon {
+            font-size: 3.5rem;
+            margin: 20px 0 30px;
+            color: var(--secondary);
+        }
+
+        .step-card h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+
+        .step-card p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0a0a1a;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(153, 69, 255, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+            border-radius: 12px;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 2rem;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background: rgba(153, 69, 255, 0.1);
+            border-radius: 50%;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 15, 35, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                text-align: center;
+                backdrop-filter: blur(10px);
+                border-top: 1px solid rgba(153, 69, 255, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 140px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .countdown-item {
+                min-width: 100px;
+                padding: 20px 15px;
+            }
+
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <img src="https://i.postimg.cc/g0jmQstP/IMG-20260127-225421-173.webp" alt="Feetcoin Logo" class="logo-img">
+                <div class="logo-text">FEETCOIN</div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#videos">Videos</a>
+                <a href="#buy">How to Buy</a>
+                <a href="#launch">Launch</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>FEETCOIN IS COMING TO SOLANA</h1>
+            <p class="hero-tagline">The next-generation meme token launching on Pump.fun with a fair launch and community-focused distribution.</p>
+
+            <div class="launch-highlights">
+                <div class="highlight-card">
+                    <h3>Fair Launch</h3>
+                    <p>No presale, no insider advantage. Everyone gets the same opportunity on February 1, 2026.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Limited Team Allocation</h3>
+                    <p>Only 3% reserved for the team, ensuring the community truly owns the project.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Massive Supply</h3>
+                    <p>1,000,000,000 (1B) total supply, providing ample liquidity and accessibility.</p>
+                </div>
+            </div>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#launch" class="btn">GET READY FOR LAUNCH</a>
+                <a href="#buy" class="btn btn-outline">HOW TO BUY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">ABOUT FEETCOIN</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>The Community Meme Token on Solana</h3>
+                    <p>Feetcoin is a community-driven meme token launching on the Solana blockchain via Pump.fun. With lightning-fast transactions and minimal fees, Solana provides the perfect ecosystem for our growing community.</p>
+                    <p>Our mission is to create a fun, engaging token that brings together crypto enthusiasts while maintaining transparency and fairness in our distribution model.</p>
+                    <p>Unlike many meme coins, we're keeping team allocation to an absolute minimum - only 3% - to ensure the community truly owns the majority of the supply from day one.</p>
+                </div>
+
+                <div class="tokenomics-card">
+                    <h3>Tokenomics</h3>
+
+                    <div class="token-item">
+                        <div class="token-header">
+                            <span class="token-label">Total Supply</span>
+                            <span class="token-value">1,000,000,000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="token-item">
+                        <div class="token-header">
+                            <span class="token-label">Fair Launch (Pump.fun)</span>
+                            <span class="token-value">97%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 97%"></div>
+                        </div>
+                    </div>
+
+                    <div class="token-item">
+                        <div class="token-header">
+                            <span class="token-label">Team Allocation</span>
+                            <span class="token-value">3%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 3%"></div>
+                        </div>
+                    </div>
+
+                    <div class="token-item" style="margin-bottom: 0;">
+                        <div class="token-header">
+                            <span class="token-label">Launch Date</span>
+                            <span class="token-value">Feb 1, 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="videos-section">
+        <div class="container">
+            <h2 class="section-title">COMMUNITY VIDEOS</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--light-gray); font-size: 1.2rem;">
+                Fun vedios enjoy on it
+            </p>
+
+            <div class="video-grid">
+                <!-- VIDEO 1: REPLACE THIS PLACEHOLDER -->
+                <div class="video-item">
+                    <div class="video-wrapper">
+                        <!-- === REPLACE THE IFRAME BELOW === -->
+                        <!-- Get the official embed code from YouTube, Vimeo, or a platform you have rights to use -->
+                        <iframe src="https://www.xvideos.com/embedframe/umpaput3221" frameborder=0 width=510 height=400 scrolling=no allowfullscreen=allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4></h4>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- VIDEO 2: REPLACE THIS PLACEHOLDER -->
+                <div class="video-item">
+                    <div class="video-wrapper">
+                        <!-- === REPLACE THE IFRAME BELOW === -->
+                        <!-- Get the official embed code from YouTube, Vimeo, or a platform you have rights to use -->
+                    <iframe src="https://www.xvideos.com/embedframe/ueahpov3a00" frameborder=0 width=510 height=400 scrolling=no allowfullscreen=allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4></h4>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- VIDEO 3: REPLACE THIS PLACEHOLDER -->
+                <div class="video-item">
+                    <div class="video-wrapper">
+                        <!-- === REPLACE THE IFRAME BELOW === -->
+                        <!-- Get the official embed code from YouTube, Vimeo, or a platform you have rights to use -->
+                       <iframe src="https://www.xvideos.com/embedframe/fdmadd89bc" frameborder=0 width=510 height=400 scrolling=no allowfullscreen=allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4></h4>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section id="buy">
+        <div class="container">
+            <h2 class="section-title">HOW TO BUY FEETCOIN</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Get a Solana Wallet</h3>
+                    <p>Download Phantom or Solflare wallet. Purchase SOL from any major exchange and send it to your wallet.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Go to Pump.fun</h3>
+                    <p>Connect your wallet to Pump.fun website. Search for "Feetcoin" once we launch on February 1, 2026.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Swap SOL for Feetcoin</h3>
+                    <p>Enter the amount of SOL you want to swap. Confirm the transaction in your wallet. Enjoy your Feetcoin!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Launch Section -->
+    <section id="launch" style="background: rgba(26, 26, 46, 0.7);">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">LAUNCH COUNTDOWN</h2>
+            <p style="max-width: 800px; margin: 0 auto 40px; color: var(--light-gray); font-size: 1.2rem;">
+                Mark your calendars! Feetcoin launches exclusively on Pump.fun on February 1, 2026. Be among the first to get in on this exciting Solana meme token.
+            </p>
+
+            <div style="max-width: 700px; margin: 0 auto; background: rgba(15, 15, 35, 0.8); padding: 50px; border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                <h3 style="color: var(--secondary); margin-bottom: 30px; font-size: 2rem;">Important Launch Information</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; text-align: left; margin-bottom: 40px;">
+                    <div>
+                        <h4 style="color: var(--light); margin-bottom: 10px;">Time</h4>
+                        <p style="color: var(--light-gray);">12:00 PM UTC</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--light); margin-bottom: 10px;">Platform</h4>
+                        <p style="color: var(--light-gray);">Pump.fun</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--light); margin-bottom: 10px;">Initial Liquidity</h4>
+                        <p style="color: var(--light-gray);">100% from fair launch</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--light); margin-bottom: 10px;">Contract</h4>
+                        <p style="color: var(--light-gray);">Will be verified immediately</p>
+                    </div>
+                </div>
+                <a href="#home" class="btn">BACK TO TOP</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://i.postimg.cc/g0jmQstP/IMG-20260127-225421-173.webp" alt="Feetcoin Logo">
+                    <div class="logo-text">FEETCOIN</div>
+                    <p style="color: var(--light-gray);">The community meme token launching on Solana via Pump.fun with a fair distribution model.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Feetcoin</a></li>
+                        <li><a href="#videos">Community Videos</a></li>
+                        <li><a href="#buy">How to Buy</a></li>
+                        <li><a href="#launch">Launch Info</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h4>Connect With Us</h4>
+                    <p style="color: var(--light-gray); margin-bottom: 25px;">Social channels will be announced at launch.</p>
+                    <div class="social-icons">
+                        <a href="https://x.com/g_gamme8" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="https://t.me/chuletashill" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="https://www.instagram.com/feetcoin08?igsh=MWpzazByaGhxeDF6" class="social-icon"><i class="fab fa-discord"></i></a>
+                        <a href="https://www.instagram.com/feetcoin08?igsh=MWpzazByaGhxeDF6" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>Feetcoin is a meme token on the Solana blockchain. This website is for informational purposes only. Cryptocurrency investments carry risk.</p>
+                <p style="margin-top: 15px;">© 2026 Feetcoin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Countdown timer to February 1, 2026
+        function updateCountdown() {
+            const launchDate = new Date('February 1, 2026 12:00:00 UTC').getTime();
+            const now = new Date().getTime();
+            const timeLeft = launchDate - now;
+
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                if(document.getElementById('days')) {
+                    document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+                    document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+                }
+            } else {
+                if(document.getElementById('days')) {
+                    document.getElementById('days').innerHTML = "00";
+                    document.getElementById('hours').innerHTML = "00";
+                    document.getElementById('minutes').innerHTML = "00";
+                    document.getElementById('seconds').innerHTML = "00";
+                }
+                const countdownEl = document.querySelector('.countdown');
+                if(countdownEl && timeLeft <= 0) {
+                    countdownEl.innerHTML = "<h3 style='color: var(--secondary);'>LAUNCHED! TRADE NOW ON PUMP.FUN</h3>";
+                }
+            }
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animate progress bars on scroll
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+
+        // Trigger animation when tokenomics section is in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const tokenomicsSection = document.querySelector('.tokenomics-card');
+        if(tokenomicsSection) {
+            observer.observe(tokenomicsSection);
+        }
+    </script>
+</body>
+  </html>
